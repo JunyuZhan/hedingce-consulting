@@ -300,6 +300,7 @@ img { display: block; max-width: 100%; }
   letter-spacing: .04em;
 }
 
+.page-hero-title { max-width: 960px; margin: 0; font-family: var(--serif); font-size: clamp(44px, 5.4vw, 78px); font-weight: 400; letter-spacing: -.035em; line-height: 1.16; }
 .page-hero { padding: clamp(64px, 7vw, 104px) 0 56px; border-bottom: 1px solid var(--line); }
 .page-hero .eyebrow { grid-column: auto; margin-bottom: 22px; }
 .page-hero h1 {
