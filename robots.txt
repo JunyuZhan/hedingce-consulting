@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://junyuzhan.github.io/hedingce-consulting/sitemap.xml
