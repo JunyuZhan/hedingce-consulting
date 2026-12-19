@@ -469,3 +469,83 @@ img { display: block; max-width: 100%; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Print / PDF output: an editorial reading layout with no interactive chrome.
+   Reference decisions: Bain article detail (single H1, light meta, narrow
+   measure, restrained rules), BCG publications (kicker labels retained),
+   The Met (image paired with a compact caption). */
+@page { size: A4; margin: 18mm 20mm; }
+
+@media print {
+  html { scroll-behavior: auto; }
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Interactive / navigation chrome is not content on paper. */
+  .skip-link,
+  .menu-toggle,
+  .site-nav,
+  .hero-actions,
+  .section-link,
+  .text-link,
+  .button,
+  .copy-button,
+  .footer-col { display: none !important; }
+
+  /* A reveal class must never hide content on paper. */
+  .reveal { opacity: 1 !important; transform: none !important; }
+
+  a { color: inherit; text-decoration: none; }
+  .container { width: 100%; max-width: none; margin: 0; }
+
+  .site-header { border-bottom: 1px solid #999; background: #fff; }
+  .header-inner { min-height: 0; padding-bottom: 8mm; }
+  .brand-cn { font-size: 16pt; color: #000; }
+  .brand-en { font-size: 7pt; color: #444; }
+  .brand-seal { color: #000; }
+
+  h1, h2, h3 { color: #000; break-after: avoid; page-break-after: avoid; }
+  .hero, .page-hero { padding-top: 0; }
+  .page-hero h1, .page-hero-title { font-size: 22pt; }
+  .page-hero p { font-size: 11pt; color: #222; }
+  .eyebrow, .section-kicker { color: #444; font-size: 8pt; }
+  .section-title { font-size: 16pt; }
+  .section { padding: 8mm 0; }
+  .hero-copy, .split p, .topic p, .service-row p, .case-card p, .fact p, .step p, .contact-info p, .footer-brand p { color: #222; }
+
+  .hero-image { filter: grayscale(1); height: auto; }
+  .hero-caption { position: static; max-width: none; margin-top: 3mm; color: #000; text-shadow: none; font-size: 12pt; }
+  .hero-caption span { color: #444; font-size: 8pt; }
+
+  .three-grid, .about-facts, .case-grid, .footer-main, .contact-layout, .form-grid { display: block; }
+  .topic, .fact, .case-card { border: 0; margin: 0; padding: 4mm 0; break-inside: avoid; page-break-inside: avoid; }
+  .three-grid { border-top: 1px solid #999; }
+  .topic { border-bottom: 1px solid #ccc; }
+
+  .service-row { display: block; break-inside: avoid; page-break-inside: avoid; padding: 5mm 0; }
+  .service-no { color: #444; }
+  .service-row h2 { font-size: 14pt; }
+  .service-row li, .case-card li, .step li { break-inside: avoid; page-break-inside: avoid; }
+
+  .split { display: block; }
+  .split .lead, .split .body { margin: 0; }
+  .split h2 { font-size: 16pt; }
+  .step { break-inside: avoid; page-break-inside: avoid; }
+
+  .contact-detail { break-inside: avoid; page-break-inside: avoid; }
+  .form-grid, #contact-form > .button { display: none !important; }
+  .form-result { break-inside: avoid; page-break-inside: avoid; border: 1px solid #999; }
+  .form-result pre { white-space: pre-wrap; }
+
+  p, li { orphans: 3; widows: 3; }
+
+  .site-footer { border-top: 1px solid #999; background: #fff; }
+  .footer-brand p { max-width: none; }
+  .footer-bottom { border-top: 1px solid #ccc; padding-top: 4mm; color: #444; }
+}

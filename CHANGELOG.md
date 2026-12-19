@@ -1,6 +1,7 @@
 # 变更记录
 
 ## 2026-12-19
+- 打印/PDF 友好切片：在 `site.css` 与 `home.css` 增加 `@media print`，五页可干净打印为 A4；隐藏导航/菜单/跳转链接与按钮、保留正文与标题层级、标题避免跨页断裂、卡片/列表 `break-inside: avoid`、正文 `orphans/widows: 3`；首页绝对定位画布在打印时展平为阅读流，图片说明改为静态深色文字。参考 Bain 洞察详情页、BCG 出版物列表、The Met 藏品页（McKinsey 被 CDN 拒绝）。未编造任何内容，联系表单打印时隐藏输入、保留“待补充”与不发送说明。
 - 建立企业级迭代约束与每日自动开发任务；每轮先研究真实参考，再完成一个可验证切片。
 - 五页补齐 canonical、Open Graph、Twitter Card 与结构化数据；首页增加 ProfessionalService / WebSite，二级页增加 BreadcrumbList。
 - 新增品牌化 404 页面，移动端实际渲染检查通过。

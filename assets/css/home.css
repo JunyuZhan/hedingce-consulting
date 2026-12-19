@@ -129,3 +129,48 @@
   .home-footer .footer-col a, .home-footer .footer-col span { margin: 9px 0; font-size: 13px; }
   .home-footer .footer-bottom { padding: 22px 0 30px; font-size: 11px; }
 }
+
+/* The home canvas is absolutely positioned for screen; on paper, flatten it
+   to a static reading flow so no blocks overlap. */
+@media print {
+  .home-canvas { position: static; aspect-ratio: auto; overflow: visible; }
+  .home-header { position: static; height: auto; }
+  .home-header .container { width: 100%; max-width: none; height: auto; }
+  .home-header .header-inner { min-height: 0; height: auto; }
+  .home-main { position: static; inset: auto; }
+
+  .home-hero { position: static; left: auto; top: auto; width: auto; height: auto; padding: 0; }
+  .home-hero .eyebrow,
+  .home-hero .hero-title,
+  .home-hero .hero-copy,
+  .home-hero .hero-actions,
+  .home-hero .hero-points { position: static; inset: auto; width: auto; }
+  .home-hero .eyebrow { margin-bottom: 3mm; font-size: 8pt; }
+  .home-hero .hero-title { font-size: 26pt; }
+  .home-hero .hero-copy { margin-top: 5mm; font-size: 11pt; }
+  .home-hero .hero-points { margin-top: 6mm; }
+  .home-hero .hero-points li { padding: 2mm 0; font-size: 9pt; }
+
+  .home-visual { position: static; inset: auto; width: 100%; height: auto; margin-top: 6mm; }
+  .home-visual .hero-image { height: auto; }
+  .home-visual .hero-caption { left: auto; right: auto; bottom: auto; }
+
+  .home-focus { position: static; inset: auto; width: auto; padding: 8mm 0; }
+  .home-focus .section-head { position: static; height: auto; margin-bottom: 4mm; }
+  .home-focus .section-kicker,
+  .home-focus .section-title,
+  .home-focus .section-link { position: static; inset: auto; }
+  .home-focus .section-kicker { margin-bottom: 2mm; font-size: 8pt; }
+  .home-focus .section-title { font-size: 16pt; }
+  .home-focus .topic { padding: 4mm 2.2vw 4mm 0; margin-right: 2.2vw; }
+  .home-focus .topic h3 { font-size: 12pt; margin-bottom: 2mm; }
+  .home-focus .topic p { font-size: 10pt; margin-bottom: 2mm; }
+
+  .home-footer { position: static; height: auto; }
+  .home-footer .container { width: 100%; max-width: none; }
+  .home-footer .footer-main { display: block; padding: 6mm 0 4mm; }
+  .home-footer .footer-brand .brand-cn { font-size: 14pt; }
+  .home-footer .footer-brand .brand-en { font-size: 7pt; }
+  .home-footer .footer-brand p { max-width: none; margin-top: 3mm; font-size: 9pt; }
+  .home-footer .footer-bottom { padding: 4mm 0; font-size: 8pt; }
+}
