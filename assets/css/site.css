@@ -136,8 +136,8 @@ svg { display: block; }
 .nav-contact:hover { background: var(--navy); color: #fff !important; }
 .menu-toggle {
   display: none;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   padding: 0;
   border: 1px solid var(--line);
   background: #fff;
@@ -433,7 +433,7 @@ svg { display: block; }
 .form-result h3 { margin: 0 0 10px; color: var(--navy); font-size: 17px; }
 .form-result p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
 .form-result pre { margin: 0 0 18px; color: var(--ink); font: 14px/1.8 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere; }
-.copy-button { min-height: 46px; padding: 0 18px; border: 1px solid var(--navy); background: #fff; color: var(--navy); cursor: pointer; }
+.copy-button { min-height: 48px; padding: 0 18px; border: 1px solid var(--navy); background: #fff; color: var(--navy); cursor: pointer; }
 
 /* Motion */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
