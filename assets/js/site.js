@@ -65,7 +65,8 @@ if (form) {
     if (result && output) {
       output.textContent = summary;
       result.hidden = false;
-      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      result.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
     }
   });
   const copy = document.querySelector('#copy-summary');
