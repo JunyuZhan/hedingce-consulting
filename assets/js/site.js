@@ -62,22 +62,27 @@ if (form) {
     ].join('\n');
     const result = document.querySelector('#form-result');
     const output = document.querySelector('#form-summary');
+    const status = document.querySelector('#form-status');
     if (result && output) {
       output.textContent = summary;
       result.hidden = false;
+      if (status) status.textContent = '沟通摘要已生成，请复制。';
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       result.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
     }
   });
   const copy = document.querySelector('#copy-summary');
   const output = document.querySelector('#form-summary');
+  const status = document.querySelector('#form-status');
   if (copy && output) {
     copy.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(output.textContent);
         copy.textContent = '已复制';
+        if (status) status.textContent = '摘要已复制到剪贴板。';
       } catch {
         copy.textContent = '请手动复制上方文字';
+        if (status) status.textContent = '复制失败，请手动复制上方文字。';
       }
     });
   }

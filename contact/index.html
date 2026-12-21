@@ -60,7 +60,8 @@
           </div>
           <p class="form-note">点击“生成沟通摘要”仅在本页处理信息。您可以复制摘要后，通过后续确认的联系方式提交。</p>
           <button class="button" type="submit">生成沟通摘要<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
-          <div class="form-result" id="form-result" hidden aria-live="polite">
+          <p class="sr-only" id="form-status" role="status" aria-live="polite"></p>
+          <div class="form-result" id="form-result" hidden>
             <h3>沟通摘要已生成</h3>
             <p>请复制以下内容。页面不会自动发送信息。</p>
             <pre id="form-summary"></pre>
