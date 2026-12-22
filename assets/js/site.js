@@ -31,6 +31,32 @@ if (toggle && nav) {
   });
 }
 
+// Fragment-navigation focus: when a link points to an in-page anchor (e.g.
+// services/#strategy or the skip link #main), the browser scrolls but leaves
+// keyboard/screen-reader focus on <body>. Make the target programmatically
+// focusable and move focus there so the user lands on the content they chose.
+// preventScroll keeps the browser's native scroll instead of jumping twice.
+const focusFragment = () => {
+  const hash = window.location.hash;
+  if (!hash || hash.length < 2) return;
+  let id;
+  try {
+    id = decodeURIComponent(hash.slice(1));
+  } catch {
+    return;
+  }
+  const target = document.getElementById(id);
+  if (!target) return;
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+};
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', focusFragment);
+} else {
+  focusFragment();
+}
+window.addEventListener('hashchange', focusFragment);
+
 const revealItems = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window && revealItems.length) {
   const observer = new IntersectionObserver((entries) => {

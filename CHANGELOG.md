@@ -1,5 +1,10 @@
 # 变更记录
 
+## 2026-12-22
+- 锚点导航焦点管理切片（WCAG 2.4.3 / 2.4.1）：站内跳转链接（页脚 `#strategy`、`#growth` 等，以及跳转主内容 `#main`）此前只滚动、不转移焦点，键盘与屏幕阅读器用户仍停在 `<body>`，失去所处位置。在 `assets/js/site.js` 新增 `focusFragment()`：解析 `location.hash`，为目标元素补 `tabindex="-1"` 后以 `focus({ preventScroll: true })` 转移焦点，并在 `DOMContentLoaded` 与 `hashchange` 两个时点触发（覆盖直接加载深链、同页锚点点击、跳转链接键盘激活三条路径）。仅改 `site.js` 一个文件，不改变"只生成并复制、不发送不保存"约束，未新增任何内容。
+- 参考研究与决策：①BCG Publications（洞察流出每条为可深链的独立目的地）——借鉴"深链须把用户精确落到所选条目"，不适用其 JS 筛选、Cookie 条与个性化（本站静态无后端）；②Bain Insights 的 Skip to Content——借鉴"跳转链接须转移焦点而非仅滚动"，不适用其 CMS 模板与文章载荷；③Kearney Insights 的 Skip to main content 与结构化锚点——同一焦点落点原则，不适用其搜索/筛选 UI 与统计脚本。McKinsey 仍被 CDN 拒绝（Access Denied，与 2026-12-19 记录一致），未纳入、未以其他来源替代。
+- 验收（Playwright + 本地 Chrome）：失败测试先复现缺陷（5 条深链 `focusIsTarget` 全 false、目标不可聚焦 → 修复后 5/5 PASS）；同页锚点点击与跳转链接键盘激活均落到目标且 `tabindex=-1`；焦点目标 `:focus-visible` 为 true、2px 实线金色焦点环可见；五页 × 320/390/768/1440 横向溢出 0、触控目标不达标 0、资源/运行时错误 0；键盘菜单 5/5；表单仅生成摘要不写 localStorage、状态播报正常；打印 PDF 5/5；五页唯一 H1/title/desc/canonical、lang=zh-CN；`node --check assets/js/site.js` 通过；桌面/移动/焦点态截图目视检查通过。
+
 ## 2026-12-21
 - 表单状态消息可访问性切片（WCAG 4.1.3）：联系页新增始终存在于 DOM、视觉隐藏但辅助技术可读的 `#form-status`（`role="status" aria-live="polite"`），取代原先挂在初始 `hidden` 结果容器上、播报不可靠的 `aria-live`。生成摘要与复制成功/失败时在稳定节点写入简短确认文案；复制按钮原有视觉反馈保留。仅改 `contact/index.html` 与 `assets/js/site.js`，不改变"只生成并复制、不发送不保存"约束，未新增任何内容。
 - 参考研究与决策：①Kearney 联系表单（真实咨询机构）——其必填项星号与提交条款说明体现"反馈文案需与操作结果一一对应"，借鉴为本切片的确认/失败文案；不适用其邮件订阅与后端提交逻辑（本站无后端、不发送）。②GOV.UK Design System Error Summary——借鉴其"状态变化必须可被辅助技术可靠播报、文案一致、必要时移动焦点"原则，采用稳定预置的 live region；不适用其重量级错误汇总组件（本站表单无服务端错误）。③Bain Insights 与 The Met 藏品搜索——编辑式列表与结果呈现节奏，本切片不涉及内容排版，故不适用。
