@@ -57,6 +57,9 @@ if (document.readyState === 'loading') {
 }
 window.addEventListener('hashchange', focusFragment);
 
+// Progressive enhancement: reveal animation only applies when JS is running
+// and IntersectionObserver is supported. Only offscreen items get is-pending;
+// in-viewport items are marked visible immediately to avoid any flash.
 const revealItems = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window && revealItems.length) {
   const observer = new IntersectionObserver((entries) => {
@@ -66,8 +69,15 @@ if ('IntersectionObserver' in window && revealItems.length) {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
-  revealItems.forEach((item) => observer.observe(item));
+  }, { threshold: 0.01 });
+  revealItems.forEach((item) => {
+    if (item.getBoundingClientRect().top <= window.innerHeight * 0.9) {
+      item.classList.add('is-visible');
+    } else {
+      item.classList.add('is-pending');
+      observer.observe(item);
+    }
+  });
 }
 
 const form = document.querySelector('#contact-form');

@@ -435,9 +435,10 @@ svg { display: block; }
 .form-result pre { margin: 0 0 18px; color: var(--ink); font: 14px/1.8 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere; }
 .copy-button { min-height: 48px; padding: 0 18px; border: 1px solid var(--navy); background: #fff; color: var(--navy); cursor: pointer; }
 
-/* Motion */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
-.reveal.is-visible { opacity: 1; transform: none; }
+/* Motion: only JS-marked offscreen items start hidden, so content stays
+   readable when scripts fail or IntersectionObserver is unavailable. */
+.reveal.is-pending { opacity: 0; transform: translateY(14px); }
+.reveal.is-pending.is-visible { opacity: 1; transform: none; transition: opacity .55s ease, transform .55s ease; }
 
 @media (max-width: 1080px) {
   .practice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 34px; }
@@ -564,7 +565,7 @@ svg { display: block; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-  .reveal { opacity: 1; transform: none; }
+  .reveal.is-pending { opacity: 1; transform: none; }
 }
 
 @media print {
