@@ -127,7 +127,7 @@ svg { display: block; }
   background: var(--gold);
 }
 .nav-contact {
-  min-height: 44px !important;
+  min-height: 48px !important;
   padding: 0 18px;
   border: 1px solid var(--navy);
   color: var(--navy) !important;

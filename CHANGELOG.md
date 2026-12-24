@@ -1,5 +1,11 @@
 # 变更记录
 
+## 2026-12-24
+- 主导航「联系我们」CTA 触控目标达标切片：桌面端 `.nav-contact` 此前被 `min-height: 44px !important` 限制为 96×44px，与「按钮 ≥48px」企业级验收线不符（五页各 1 项，HEAD 已存在，2026-12-23 验收记录已标注）。现仅将 `assets/css/site.css` 中该条改为 `min-height: 48px !important`，不改变描边样式、配色、字号、内边距、页头高度与其他导航链接；移动端菜单内该链接原本即为 51px，不受影响。仅改一个 CSS 声明，未新增内容、未发送或保存数据、未重构。
+- 参考研究与决策（先研究真实页面并实测头部几何，再改码）：①BCG About 页（1440px 实测：页头 73px、普通导航项 40px，而正文主 CTA「CONTACT US」为 185×48px、3px 描边）——借鉴「按钮型 CTA 的 48px 命中高度独立于普通导航链接高度，靠描边而非放大文字建立层级」，不适用其亮绿填充、3px 粗边、巨型菜单与登录入口（与 HDC 克制品牌及静态五页范围不符）。②Roland Berger Insights / Contact 页（实测：页头 104px，主导航文字高 29px，但「Contact Us」入口命中区为 48px）——借鉴「联系入口保持完整 48px 命中区，即使周边导航更轻」，不适用其红色 Jobs 徽标、语言切换与多级下拉（本站无对应内容）。③Kearney Contact 页（实测：页头 73px，「Contact」为 54×16 的纯文字导航链接，联系动作落在正文）——借鉴「纯文字链接与描边 CTA 均可成立，但本站已选描边 CTA，故补齐命中区而非移除 CTA」，不适用其毛玻璃吸顶页头、行业mega导航与搜索浮层。Bain 在浏览器实测中触发 Cloudflare 拦截、The Met 触发 Vercel 安全检查，未纳入定量结论。
+- 验收（Playwright + 本地 Chrome）：失败测试先复现缺陷（五页 × 1440px `.nav-contact` 96×44 共 5 项 FAIL，15/20 PASS）→ 修复后 20/20 PASS（桌面 96×48，移动菜单内 51px）；全量审计 121 项 PASS、0 失败（五页 × 320/390/768/1440 横向溢出 0、触控目标不达标 0、资源与运行错误 0、图片失效 0；键盘菜单 5/5；表单摘要生成与复制正常、status 播报正常、不写 localStorage、无 POST；深链焦点、meta 唯一性、打印 PDF 5/5 均通过）；`node --check assets/js/site.js` 通过；1440px 头部截图与 390px 页面截图目视检查无回归。
+- 部署状态：上一轮阻塞的 `9ec7805`（渐进增强滚动显现）已于本日恢复系统 CA 后推送上线；本切片随后提交推送并确认 Pages built。
+
 ## 2026-12-23
 - 渐进增强的滚动显现切片：此前 `site.css` 将 `.reveal` 无条件设为 `opacity: 0`，仅靠 JS 的 IntersectionObserver 添加 `.is-visible` 才能显示，导致禁用 JavaScript、`site.js` 加载失败或 `IntersectionObserver` 不可用时，首页 18 处、服务页 5 处、关于页 8 处正文区块完全不可见；且 `threshold: 0.12` 在窄屏高元素上可能长期不触发。现改为仅由 JS 对首屏以下的区块添加 `.is-pending` 并启动观察器（阈值降为 0.01），首屏内区块立即标记 `.is-visible` 以避免闪烁；过渡只定义在 `.is-pending.is-visible` 上，避免出现先淡出再淡入的无谓动效；`prefers-reduced-motion` 与打印规则同步收紧选择器。仅改 `assets/css/site.css` 与 `assets/js/site.js`，未新增内容、未发送或保存数据、未重构其他模块。
 - 参考研究与决策：①BCG Publications 与《AI in Auto Sales》文章页——全文以静态文本层级（标题、Key Takeaways、分节）完整可读，无需客户端脚本才能获取正文；借鉴“基础内容默认可见、增强效果只作叠加”，不适用其 Exhibit 图表、视频、筛选与 CMS 个性化（本站为静态五页且不发布图表或研究数据）。②Roland Berger Insights——“Load More”叠加在已完整呈现的研究列表之上，核心内容先于交互存在；借鉴“交互不承载内容可见性”，不适用其订阅弹窗与分页加载（本站条目少、无后端）。③The Met Collection 藏品页——Skip to main content 与完整静态藏品文本/链接；借鉴“动效与客户端能力绝不成为阅读前提”，不适用其 53 万件藏品检索与图像 CDN。④Bain Insights 的 Skip to Content 与编辑式列表同属该原则，不适用其 CMS 模板。McKinsey 仍返回 Access Denied，未纳入。
